@@ -1,0 +1,6 @@
+{
+  "name": "itoya — Handmade Crochet & Gift Boutique",
+  "description": "A little magic, made by hand. Bangladeshi handmade crochet blooms, keepsakes, and heirloom gifts crafted in Dhaka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

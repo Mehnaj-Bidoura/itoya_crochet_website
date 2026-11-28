@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vanilla-cream: #FFF9F0;
+  --color-baby-soft-pink: #F6DFE8;
+  --color-blush-pink: #F2CEDB;
+  --color-leafy-mint: #C6E2CE;
+  --color-forest-pine: #1D3528;
+  --color-soft-sage: #A3B99C;
+  --color-muted-forest: #70886F;
+  --color-deep-cocoa: #604C45;
+  --color-cocoa-muted: #6F5A52;
+  --color-dusty-rose: #D6A1B1;
+  --color-warm-beige: #EDE3D5;
+  --color-outline-variant: #DCC1B8;
+  --color-error-red: #BA1A1A;
+
+  --font-display: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Lato", "Hind Siliguri", system-ui, sans-serif;
+  --font-handwritten: "Caveat", "Hind Siliguri", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #FFF9F0;
+    color: #604C45;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-handwritten {
+    font-family: var(--font-handwritten);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.kantha-stitch-top {
+  border-top: 1px dashed #DCC1B8;
+}
+
+.kantha-stitch-bottom {
+  border-bottom: 1px dashed #DCC1B8;
+}
+
+.kantha-stitch-box {
+  border: 1px dashed #DCC1B8;
+}
+
+.itoya-card {
+  background-color: #FFF9F0;
+  border: 1px solid #DCC1B8;
+  border-radius: 20px;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+}
+
+.itoya-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(96, 76, 69, 0.08);
+  border-color: #D6A1B1;
+}
+
+.itoya-btn-primary {
+  background-color: #C6E2CE;
+  color: #1D3528;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.itoya-btn-primary:hover:not(:disabled) {
+  background-color: #B4D7BE;
+}
+
+.itoya-btn-primary:focus-visible,
+.itoya-btn-secondary:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #70886F;
+  outline-offset: 2px;
+}
+
+.itoya-btn-secondary {
+  background-color: #FFF9F0;
+  color: #604C45;
+  border: 1px solid #DCC1B8;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.itoya-btn-secondary:hover:not(:disabled) {
+  background-color: #F6DFE8;
+  border-color: #D6A1B1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
