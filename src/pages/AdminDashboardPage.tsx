@@ -275,6 +275,8 @@ export function AdminDashboardPage() {
           customLeadTimeBn: settingsDraft.customLeadTimeBn,
           wearablesLeadTimeEn: settingsDraft.wearablesLeadTimeEn,
           wearablesLeadTimeBn: settingsDraft.wearablesLeadTimeBn,
+          logoUrl: settingsDraft.logoUrl || null,
+          instagramHandle: (settingsDraft.instagramHandle || '_.itoya').replace(/^@/, ''),
         }),
       });
       const json = await res.json();
@@ -1062,6 +1064,65 @@ export function AdminDashboardPage() {
                 }
                 className="w-full rounded-xl border border-[#DCC1B8] px-3 py-2 tabular-nums"
               />
+            </div>
+            <div>
+              <label className="text-xs font-bold block mb-1">
+                Instagram Username
+              </label>
+              <input
+                type="text"
+                value={settingsDraft.instagramHandle || '_.itoya'}
+                onChange={(e) =>
+                  setSettingsDraft({
+                    ...settingsDraft,
+                    instagramHandle: e.target.value.replace(/^@/, ''),
+                  })
+                }
+                className="w-full rounded-xl border border-[#DCC1B8] px-3 py-2"
+              />
+            </div>
+            <div className="sm:col-span-2 space-y-2 pt-2 border-t border-dashed border-[#DCC1B8]">
+              <label className="text-xs font-bold block">
+                Boutique Logo (PNG, JPG, WebP, or SVG under 1MB)
+              </label>
+              <div className="flex flex-wrap items-center gap-4">
+                {settingsDraft.logoUrl && (
+                  <img
+                    src={settingsDraft.logoUrl}
+                    alt="Current boutique logo"
+                    className="w-14 h-14 rounded-full object-cover border border-[#DCC1B8]"
+                  />
+                )}
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    if (file.size > 1_000_000) {
+                      setError('Logo image must be under 1 MB.');
+                      return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                      if (typeof reader.result === 'string') {
+                        setSettingsDraft({ ...settingsDraft, logoUrl: reader.result });
+                      }
+                    };
+                    reader.readAsDataURL(file);
+                  }}
+                  className="text-xs"
+                />
+                {settingsDraft.logoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setSettingsDraft({ ...settingsDraft, logoUrl: null })}
+                    className="text-xs font-bold text-[#BA1A1A] hover:underline cursor-pointer"
+                  >
+                    Remove logo
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 

@@ -30,6 +30,8 @@ export const storeSettings = pgTable('store_settings', {
   customLeadTimeBn: text('custom_lead_time_bn').notNull().default('৩–৫ দিন'),
   wearablesLeadTimeEn: text('wearables_lead_time_en').notNull().default('7–10 days'),
   wearablesLeadTimeBn: text('wearables_lead_time_bn').notNull().default('৭–১০ দিন'),
+  logoUrl: text('logo_url'),
+  instagramHandle: text('instagram_handle').notNull().default('_.itoya'),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 

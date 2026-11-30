@@ -84,6 +84,8 @@ async function getActiveSettings() {
     customLeadTimeBn: '৩–৫ দিন',
     wearablesLeadTimeEn: '7–10 days',
     wearablesLeadTimeBn: '৭–১০ দিন',
+    logoUrl: null,
+    instagramHandle: '_.itoya',
     updatedAt: new Date(),
   };
 }
@@ -1209,6 +1211,14 @@ app.patch(
         customLeadTimeBn: z.string().trim().min(1).max(50),
         wearablesLeadTimeEn: z.string().trim().min(1).max(50),
         wearablesLeadTimeBn: z.string().trim().min(1).max(50),
+        logoUrl: z
+          .string()
+          .max(1_600_000)
+          .regex(/^data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,[A-Za-z0-9+/=]+$/)
+          .optional()
+          .nullable()
+          .or(z.literal('')),
+        instagramHandle: z.string().trim().min(1).max(60).optional(),
       });
       const parsed = schema.safeParse(req.body);
       if (!parsed.success) {

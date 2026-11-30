@@ -147,9 +147,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </button>
             <Link
               to="/"
-              className="font-display text-3xl font-semibold tracking-tight text-[#604C45] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2.5 font-display text-3xl font-semibold tracking-tight text-[#604C45] whitespace-nowrap shrink-0"
             >
-              itoya
+              {settings.logoUrl && (
+                <img
+                  src={settings.logoUrl}
+                  alt="itoya logo"
+                  className="w-8 h-8 rounded-full object-cover border border-[#DCC1B8]"
+                />
+              )}
+              <span>itoya</span>
             </Link>
           </div>
 
@@ -431,15 +438,45 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <JamdaniBorder className="w-full h-3.5 opacity-80" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
-            <span className="font-display text-3xl font-semibold text-[#604C45]">
-              itoya
-            </span>
+            <div className="inline-flex items-center gap-2.5">
+              {settings.logoUrl && (
+                <img
+                  src={settings.logoUrl}
+                  alt="itoya logo"
+                  className="w-9 h-9 rounded-full object-cover border border-[#DCC1B8]"
+                />
+              )}
+              <span className="font-display text-3xl font-semibold text-[#604C45]">
+                itoya
+              </span>
+            </div>
             <p className="text-sm text-[#6F5A52] leading-relaxed">
               {t.footer.tagline}
             </p>
             <p className="font-handwritten text-xl text-[#70886F]">
               {t.hero.whisper}
             </p>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-[#70886F]">
+              <a
+                href={`https://www.instagram.com/${(settings.instagramHandle || '_.itoya').replace(/^@/, '')}/`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#1D3528] hover:underline"
+              >
+                Instagram @{ (settings.instagramHandle || '_.itoya').replace(/^@/, '') }
+              </a>
+              <span aria-hidden="true" className="text-[#DCC1B8]">
+                ·
+              </span>
+              <a
+                href="https://www.tiktok.com/@_itoya"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#1D3528] hover:underline"
+              >
+                TikTok @_itoya
+              </a>
+            </div>
           </div>
 
           <div className="space-y-2.5 text-sm">

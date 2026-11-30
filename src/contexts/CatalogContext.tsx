@@ -23,6 +23,8 @@ const DEFAULT_SETTINGS: StoreSettings = {
   customLeadTimeBn: '৩–৫ দিন',
   wearablesLeadTimeEn: '7–10 days',
   wearablesLeadTimeBn: '৭–১০ দিন',
+  logoUrl: null,
+  instagramHandle: '_.itoya',
 };
 
 const CatalogContext = createContext<CatalogContextValue>({

@@ -11,6 +11,8 @@ export interface StoreSettings {
   customLeadTimeBn: string;
   wearablesLeadTimeEn: string;
   wearablesLeadTimeBn: string;
+  logoUrl?: string | null;
+  instagramHandle?: string;
 }
 
 export interface CollectionItem {
